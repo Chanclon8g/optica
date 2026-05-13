@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionCraft - Premium Eyewear Collection</title>
+    <!-- Vinculación del CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+
+
+
+
+</head>
+<body>
+
+    <!-- Dropdown Styles -->
+    <style>
+        /* ── Dropdown Base ── */
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links > li > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links > li > a .chevron {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: transform 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .nav-links > li:hover > a .chevron {
+            transform: rotate(-135deg) translateY(-2px);
+            opacity: 1;
+        }
+
+        /* ── Dropdown Panel ── */
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 18px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: rgba(233, 101, 1, 0.18);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 8px;
+            min-width: 240px;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+            transition:
+                opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0.28s;
+            box-shadow:
+                0 8px 32px rgba(233, 101, 1, 0.25),
+                0 2px 8px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* Arrow tip */
+        .dropdown::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 10px;
+            height: 10px;
+            background: rgba(233, 101, 1, 0.18);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Puente invisible entre el link y el panel para no perder el hover */
+        .dropdown::after {
+            content: '';
+            position: absolute;
+            top: -22px;
+            left: 0;
+            width: 100%;
+            height: 22px;
+        }
+
+        /* Open state */
+        .nav-links li:hover .dropdown,
+        .nav-links li:focus-within .dropdown {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            transition:
+                opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0s;
+        }
+
+        /* Delay al cerrar para dar tiempo de mover el mouse al panel */
+        .nav-links li:not(:hover):not(:focus-within) .dropdown {
+            transition:
+                opacity 0.22s ease 0.15s,
+                transform 0.22s ease 0.15s,
+                visibility 0s linear 0.37s;
+        }
+
+        /* ── Dropdown Items ── */
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.90);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        .nav-links li:hover .dropdown-item,
+        .nav-links li:focus-within .dropdown-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered reveal */
+        .dropdown-item:nth-child(1) { transition-delay: 0.04s; }
+        .dropdown-item:nth-child(2) { transition-delay: 0.08s; }
+        .dropdown-item:nth-child(3) { transition-delay: 0.12s; }
+        .dropdown-item:nth-child(4) { transition-delay: 0.16s; }
+        .dropdown-item:nth-child(5) { transition-delay: 0.20s; }
+
+        /* Override: don't delay when closing (items need to fade fast) */
+        .nav-links li:not(:hover):not(:focus-within) .dropdown-item {
+            transition: opacity 0.15s ease, transform 0.15s ease !important;
+            transition-delay: 0s !important;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .dropdown-item .item-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: background 0.18s ease;
+        }
+
+        .dropdown-item:hover .item-icon {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .dropdown-item .item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .dropdown-item .item-label {
+            font-weight: 600;
+            color: rgba(255,255,255,1);
+            font-size: 0.87rem;
+        }
+
+        .dropdown-item .item-sub {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.60);
+            font-weight: 400;
+        }
+
+        /* Divider */
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.20);
+            margin: 6px 8px;
+        }
+
+        /* Wide dropdown for brands */
+        .dropdown-wide {
+            min-width: 320px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .dropdown-wide .dropdown-divider {
+            grid-column: 1 / -1;
+        }
+
+        /* Badge */
+        .item-badge {
+            margin-left: auto;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-new { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .badge-hot { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .badge-sale { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+
+        /* ── Highlight featured item ── */
+        .dropdown-featured {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.06);
+            margin: 4px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.8);
+            transition: background 0.2s, color 0.2s;
+            grid-column: 1 / -1;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        .nav-links li:hover .dropdown-featured {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.28s ease 0.02s, transform 0.28s ease 0.02s, background 0.2s, color 0.2s;
+        }
+        .dropdown-featured:hover {
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+        }
+        .dropdown-featured .feat-emoji {
+            font-size: 1.5rem;
+        }
+        .dropdown-featured .feat-text strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .dropdown-featured .feat-text span {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+        }
+    </style>
+
+    <!-- 1. Header Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo"><img src="./logo/logo.jpg" width="100px" alt=""</a>
+        <ul class="nav-links">
+
+            <!-- Lentes Solares -->
+            <li>
+                <a href="#eyeglasses">Lentes Solares <span class="chevron"></span></a>
+                <div class="dropdown">
+                    <a href="#clasicos" class="dropdown-item">
+                        <span class="item-icon">🕶️</span>
+                        <span class="item-text">
+                            <span class="item-label">Clásicos</span>
+                            <span class="item-sub">Aviador, Wayfarer, Redondos</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🏄</span>
+                        <span class="item-text">
+                            <span class="item-label">Deportivos</span>
+                            <span class="item-sub">Alto rendimiento y UV400</span>
+                        </span>
+                        <span class="item-badge badge-hot">Hot</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">✨</span>
+                        <span class="item-text">
+                            <span class="item-label">Polarizados</span>
+                            <span class="item-sub">Reducción de reflejos</span>
+                        </span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🎨</span>
+                        <span class="item-text">
+                            <span class="item-label">Edición Limitada</span>
+                            <span class="item-sub">Colecciones exclusivas</span>
+                        </span>
+                        <span class="item-badge badge-new">New</span>
+                    </a>
+                </div>
+            </li>
+
+            <!-- Lentes Oftálmicos -->
+            <li>
+                <a href="#sunglasses">Lentes Oftálmicos <span class="chevron"></span></a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">👓</span>
+                        <span class="item-text">
+                            <span class="item-label">Monofocales</span>
+                            <span class="item-sub">Lejos o cerca, tu eliges</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🔬</span>
+                        <span class="item-text">
+                            <span class="item-label">Progresivos</span>
+                            <span class="item-sub">Sin línea divisoria</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">💻</span>
+                        <span class="item-text">
+                            <span class="item-label">Anti Luz Azul</span>
+                            <span class="item-sub">Protección para pantallas</span>
+                        </span>
+                        <span class="item-badge badge-hot">Hot</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🌅</span>
+                        <span class="item-text">
+                            <span class="item-label">Transitions®</span>
+                            <span class="item-sub">Se adaptan a la luz</span>
+                        </span>
+                    </a>
+                </div>
+            </li>
+
+            <!-- Premium Brands -->
+            <li>
+                <a href="#premium-brands">Lentes de contacto <span class="chevron"></span></a>
+                <div class="dropdown dropdown-wide">
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🟡</span>
+                        <span class="item-text">
+                            <span class="item-label">Precision 1</span>
+                            <span class="item-sub">Miopía e Hipermetropía</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🔴</span>
+                        <span class="item-text">
+                            <span class="item-label">Biofinity Energys</span>
+                            <span class="item-sub">Miopía e Hipermetropía</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">⚫</span>
+                        <span class="item-text">
+                            <span class="item-label">Soflens 66</span>
+                            <span class="item-sub">Astigmatismo</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🔵</span>
+                        <span class="item-text">
+                            <span class="item-label">BAUSCH & LOMB</span>
+                            <span class="item-sub">Miopía e Hipermetropía</span>
+                        </span>
+                        <span class="item-badge badge-new">New</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🟤</span>
+                        <span class="item-text">
+                            <span class="item-label">Air Optix Plus Hydraglyde</span>
+                            <span class="item-sub">Astigmatismo</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">⚪</span>
+                        <span class="item-text">
+                            <span class="item-label">Air Optix Aqua Hydraglyde</span>
+                            <span class="item-sub">Miopía e Hipermetropía</span>
+                        </span>
+                    </a>
+                </div>
+            </li>
+
+            <!-- Lenses -->
+            <li>
+                <a href="#lenses">Micas <span class="chevron"></span></a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🛡️</span>
+                        <span class="item-text">
+                            <span class="item-label">Antirreflejo</span>
+                            <span class="item-sub">Eliminación total de reflejos</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">💎</span>
+                        <span class="item-text">
+                            <span class="item-label">Ultra-delgados</span>
+                            <span class="item-sub">Índice 1.67 y 1.74</span>
+                        </span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">🌿</span>
+                        <span class="item-text">
+                            <span class="item-label">Fotocromáticos</span>
+                            <span class="item-sub">Interior y exterior</span>
+                        </span>
+                        <span class="item-badge badge-sale">Sale</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <span class="item-icon">📐</span>
+                        <span class="item-text">
+                            <span class="item-label">Cotiza tu lente</span>
+                            <span class="item-sub">Asesoría personalizada</span>
+                        </span>
+                    </a>
+                </div>
+            </li>
+
+        </ul>
+        <div class="nav-icons">
+            <!-- Icono Buscar -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <!-- Icono Favoritos -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <!-- Boton Hamburguesa solo mobile -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Styles -->
+    <style>
+        /* ── Acordeón móvil ── */
+        .mobile-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            width: 100%;
+        }
+
+        .mobile-acc-item {
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.23,1,0.32,1);
+        }
+        .mobile-acc-item:last-child { border-bottom: none; }
+
+        .mobile-menu-overlay.active .mobile-acc-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .mobile-menu-overlay.active .mobile-acc-item:nth-child(1) { transition-delay: 0.10s; }
+        .mobile-menu-overlay.active .mobile-acc-item:nth-child(2) { transition-delay: 0.17s; }
+        .mobile-menu-overlay.active .mobile-acc-item:nth-child(3) { transition-delay: 0.24s; }
+        .mobile-menu-overlay.active .mobile-acc-item:nth-child(4) { transition-delay: 0.31s; }
+
+        /* Cabecera del acordeón */
+        .mobile-acc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-acc-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-acc-num {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.50);
+            letter-spacing: 1px;
+            min-width: 22px;
+        }
+
+        .mobile-acc-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+
+        /* Chevron del acordeón */
+        .mobile-acc-chevron {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.2s, transform 0.35s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        .mobile-acc-chevron svg {
+            width: 12px;
+            height: 12px;
+            stroke: white;
+            transition: transform 0.35s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        .mobile-acc-item.open .mobile-acc-chevron {
+            background: rgba(255,255,255,0.22);
+            transform: rotate(180deg);
+        }
+
+        /* Panel desplegable del acordeón */
+        .mobile-acc-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        .mobile-acc-item.open .mobile-acc-panel {
+            max-height: 600px;
+        }
+
+        .mobile-acc-panel-inner {
+            background: rgba(0,0,0,0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 6px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        /* Items dentro del panel móvil — reusan los estilos de .dropdown-item */
+        .mobile-acc-panel .dropdown-item {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: background 0.18s ease, color 0.18s ease !important;
+            transition-delay: 0s !important;
+            color: rgba(255,255,255,0.88) !important;
+        }
+
+        .mobile-acc-panel .dropdown-item:hover,
+        .mobile-acc-panel .dropdown-item:active {
+            background: rgba(255,255,255,0.10) !important;
+            transform: translateX(3px) !important;
+        }
+
+        .mobile-acc-panel .item-sub {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        .mobile-acc-panel .dropdown-divider {
+            background: rgba(255,255,255,0.12) !important;
+        }
+
+        .mobile-acc-panel .dropdown-featured {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: background 0.2s !important;
+        }
+
+        /* Grilla de marcas en móvil: una columna */
+        .mobile-acc-panel .dropdown-wide {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        .mobile-acc-panel .dropdown-wide .dropdown-featured {
+            grid-column: unset !important;
+        }
+    </style>
+
+    <!-- Mobile Menu Glass Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <div class="mobile-menu-glass">
+            <nav class="mobile-accordion">
+
+                <!-- Lentes Solares -->
+                <div class="mobile-acc-item">
+                    <div class="mobile-acc-header">
+                        <div class="mobile-acc-header-left">
+                            <span class="mobile-acc-num">01</span>
+                            <span class="mobile-acc-title">Lentes Solares</span>
+                        </div>
+                        <div class="mobile-acc-chevron">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                    <div class="mobile-acc-panel">
+                        <div class="mobile-acc-panel-inner">
+                            <a href="#clasicos" class="dropdown-item">
+                                <span class="item-icon">🕶️</span>
+                                <span class="item-text"><span class="item-label">Clásicos</span><span class="item-sub">Aviador, Wayfarer, Redondos</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🏄</span>
+                                <span class="item-text"><span class="item-label">Deportivos</span><span class="item-sub">Alto rendimiento y UV400</span></span>
+                                <span class="item-badge badge-hot">Hot</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">✨</span>
+                                <span class="item-text"><span class="item-label">Polarizados</span><span class="item-sub">Reducción de reflejos</span></span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🎨</span>
+                                <span class="item-text"><span class="item-label">Edición Limitada</span><span class="item-sub">Colecciones exclusivas</span></span>
+                                <span class="item-badge badge-new">New</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lentes Oftálmicos -->
+                <div class="mobile-acc-item">
+                    <div class="mobile-acc-header">
+                        <div class="mobile-acc-header-left">
+                            <span class="mobile-acc-num">02</span>
+                            <span class="mobile-acc-title">Lentes Oftálmicos</span>
+                        </div>
+                        <div class="mobile-acc-chevron">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                    <div class="mobile-acc-panel">
+                        <div class="mobile-acc-panel-inner">
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">👓</span>
+                                <span class="item-text"><span class="item-label">Monofocales</span><span class="item-sub">Lejos o cerca, tu eliges</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🔬</span>
+                                <span class="item-text"><span class="item-label">Progresivos</span><span class="item-sub">Sin línea divisoria</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">💻</span>
+                                <span class="item-text"><span class="item-label">Anti Luz Azul</span><span class="item-sub">Protección para pantallas</span></span>
+                                <span class="item-badge badge-hot">Hot</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🌅</span>
+                                <span class="item-text"><span class="item-label">Transitions®</span><span class="item-sub">Se adaptan a la luz</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Brands -->
+                <div class="mobile-acc-item">
+                    <div class="mobile-acc-header">
+                        <div class="mobile-acc-header-left">
+                            <span class="mobile-acc-num">03</span>
+                            <span class="mobile-acc-title">Lentes de contacto</span>
+                        </div>
+                        <div class="mobile-acc-chevron">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                    <div class="mobile-acc-panel">
+                        <div class="mobile-acc-panel-inner dropdown-wide">
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🟡</span>
+                                <span class="item-text"><span class="item-label">Precision 1</span><span class="item-sub">Miopía e Hipermetropía</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🔴</span>
+                                <span class="item-text"><span class="item-label">Biofinity Energys</span><span class="item-sub">Miopía e Hipermetropía</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">⚫</span>
+                                <span class="item-text"><span class="item-label">Soflens 66</span><span class="item-sub">Astigmatismo</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🔵</span>
+                                <span class="item-text"><span class="item-label">BAUSCH & LOMB</span><span class="item-sub">Miopía e Hipermetropía</span></span>
+                                <span class="item-badge badge-new">New</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🟤</span>
+                                <span class="item-text"><span class="item-label">Air Optix Plus Hydraglyde</span><span class="item-sub">Astigmatismo</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">⚪</span>
+                                <span class="item-text"><span class="item-label">Air Optix Aqua Hydraglyde</span><span class="item-sub">Miopía e Hipermetropía</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lenses -->
+                <div class="mobile-acc-item">
+                    <div class="mobile-acc-header">
+                        <div class="mobile-acc-header-left">
+                            <span class="mobile-acc-num">04</span>
+                            <span class="mobile-acc-title">Micas</span>
+                        </div>
+                        <div class="mobile-acc-chevron">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                    <div class="mobile-acc-panel">
+                        <div class="mobile-acc-panel-inner">
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🛡️</span>
+                                <span class="item-text"><span class="item-label">Antirreflejo</span><span class="item-sub">Eliminación total de reflejos</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">💎</span>
+                                <span class="item-text"><span class="item-label">Ultra-delgados</span><span class="item-sub">Índice 1.67 y 1.74</span></span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">🌿</span>
+                                <span class="item-text"><span class="item-label">Fotocromáticos</span><span class="item-sub">Interior y exterior</span></span>
+                                <span class="item-badge badge-sale">Sale</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item">
+                                <span class="item-icon">📐</span>
+                                <span class="item-text"><span class="item-label">Cotiza tu lente</span><span class="item-sub">Asesoría personalizada</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </nav>
+            <div class="mobile-menu-footer">
+                <span>Optica</span>
+                <span>OCCHIO</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu   = document.getElementById('mobileMenu');
+
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            hamburgerBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            hamburgerBtn.classList.remove('open');
+            document.body.style.overflow = '';
+            // Cerrar todos los acordeones al cerrar el menú
+            document.querySelectorAll('.mobile-acc-item.open').forEach(el => el.classList.remove('open'));
+        }
+
+        hamburgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.contains('active') ? closeMenu() : openMenu();
+        });
+
+        // Acordeón: toggle al tocar el header
+        document.querySelectorAll('.mobile-acc-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.closest('.mobile-acc-item');
+                const isOpen = item.classList.contains('open');
+                // Cerrar todos los demás
+                document.querySelectorAll('.mobile-acc-item.open').forEach(el => el.classList.remove('open'));
+                // Abrir/cerrar el actual
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // Click en los sub-ítems cierra el menú
+        document.querySelectorAll('.mobile-acc-panel .dropdown-item, .mobile-acc-panel .dropdown-featured').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Click fuera del panel cierra
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) closeMenu();
+        });
+    </script>
+
+    <!-- 2. Hero Section (Lupa Interactiva adaptada al scroll) -->
+    <section class="hero" id="home">
+        <!-- Slider de fondo -->
+        <div class="bg-wrapper">
+            <div class="track">
+                <h1>La vida es bella, no te pierdas ni un solo píxel. </h1>
+                <h1>La vida es bella, no te pierdas ni un solo píxel. </h1>
+
+            </div>
+        </div>
+
+        <div class="glasses-wrapper" id="glassesWrapper">
+            <!-- El contenedor que recorta con radial-gradient para simular las lentes -->
+            <div class="lens-container" id="lensContainer">
+                <div class="fg-wrapper">
+                    <div class="track">
+                    <h1>La vida es bella, no te pierdas ni un solo píxel. </h1>
+                    <h1>La vida es bella, no te pierdas ni un solo píxel. </h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imagen de las gafas: usamos <img> para leer naturalWidth/Height -->
+            <img class="glasses-image" id="glassesImg" src="lentes.png" alt="glasses" />
+        </div>
+    </section>
+
+    <script>
+    (function() {
+        // Proporciones relativas de los cristales dentro de lentes.png
+        // (medidas sobre la imagen original: ancho=1400, alto=560 aprox)
+        // Cristal izquierdo: centro ~34% del ancho, 52% del alto, radio ~20% del ancho
+        // Cristal derecho:   centro ~66% del ancho, 52% del alto, radio ~20% del ancho
+        // Ajusta SOLO estos valores si la imagen cambia:
+        const IMG_LEFT_CX  = 0.220;  // centro X cristal izq  (fracción de ancho imagen)
+        const IMG_RIGHT_CX = 0.782;  // centro X cristal der
+        const IMG_CY       = 0.49;   // centro Y de ambos cristales
+        const IMG_RADIUS   = 0.180;  // radio de cada cristal (fracción del ancho imagen)
+
+        const wrapper    = document.getElementById('glassesWrapper');
+        const container  = document.getElementById('lensContainer');
+        const img        = document.getElementById('glassesImg');
+
+        function alignLenses() {
+            const wW = wrapper.offsetWidth;
+            const wH = wrapper.offsetHeight;
+            const iW = img.naturalWidth  || 1;
+            const iH = img.naturalHeight || 1;
+
+            // Calcular el rect real de la imagen dentro del wrapper (object-fit: contain)
+            const imgAspect     = iW / iH;
+            const wrapperAspect = wW / wH;
+
+            let renderedW, renderedH, offsetX, offsetY;
+
+            if (imgAspect > wrapperAspect) {
+                // imagen limitada por ancho
+                renderedW = wW;
+                renderedH = wW / imgAspect;
+                offsetX   = 0;
+                offsetY   = (wH - renderedH) / 2;
+            } else {
+                // imagen limitada por alto
+                renderedH = wH;
+                renderedW = wH * imgAspect;
+                offsetX   = (wW - renderedW) / 2;
+                offsetY   = 0;
+            }
+
+            // Coordenadas absolutas de los centros de cristal dentro del wrapper
+            const leftCX  = offsetX + IMG_LEFT_CX  * renderedW;
+            const rightCX = offsetX + IMG_RIGHT_CX * renderedW;
+            const cy      = offsetY + IMG_CY        * renderedH;
+            const radius  = IMG_RADIUS * renderedW;
+
+            // Convertir a porcentajes respecto al wrapper para la mask
+            const pLeftX  = (leftCX  / wW * 100).toFixed(2) + '%';
+            const pRightX = (rightCX / wW * 100).toFixed(2) + '%';
+            const pY      = (cy      / wH * 100).toFixed(2) + '%';
+            // El radio en la mask es porcentaje del lado MÁS CORTO del contenedor
+            // radial-gradient usa % relativo al elemento (ancho para X, alto para Y),
+            // necesitamos px para ser precisos:
+            const pRadius = radius.toFixed(2) + 'px';
+
+            const mask =
+                `radial-gradient(circle ${pRadius} at ${pLeftX} ${pY}, black 98%, transparent 100%),` +
+                `radial-gradient(circle ${pRadius} at ${pRightX} ${pY}, black 98%, transparent 100%)`;
+
+            container.style.webkitMaskImage = mask;
+            container.style.maskImage       = mask;
+        }
+
+        function init() {
+            if (img.complete && img.naturalWidth) {
+                alignLenses();
+            } else {
+                img.addEventListener('load', alignLenses);
+            }
+            window.addEventListener('resize', alignLenses);
+        }
+
+        init();
+    })();
+    </script>
+
+
+
+    <!-- 4. Cuadrícula de Productos ("Must-Haves Looks") -->
+    <section class="products-section" id="clasicos">
+        <h2 class="section-title">Cl&aacute;sicos</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-badge">Best Seller</div>
+                <div class="product-image">
+                    <img src="lentes/Bolani/BL47_2.png" alt="Armazon clasico Bolani BL47">
+                </div>
+                <div class="product-brand">BOLANI</div>
+                <div class="product-name">BL47 Carey</div>
+                <div class="product-desc">Armaz&oacute;n oft&aacute;lmico de pasta ligera, ideal para uso diario con lentes monofocales o filtro azul.</div>
+                <div class="product-meta">
+                    <span class="product-price">$2,500</span>
+                    <span class="product-tag">Oft&aacute;lmico</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-image">
+                    <img src="lentes/Bolani/BL47_3.png" alt="Armazon Bolani BL47 en tono clasico">
+                </div>
+                <div class="product-brand">BOLANI</div>
+                <div class="product-name">BL47 Havana</div>
+                <div class="product-desc">Dise&ntilde;o cl&aacute;sico con puente c&oacute;modo y varillas firmes; combina bien con graduaci&oacute;n y antirreflejante.</div>
+                <div class="product-meta">
+                    <span class="product-price">$2,500</span>
+                    <span class="product-tag">Graduable</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="lentes/Bolani/Captura4.PNG" alt="Armazon Bolani clasico negro">
+                </div>
+                <div class="product-brand">BOLANI</div>
+                <div class="product-name">L&iacute;nea Cl&aacute;sica</div>
+                <div class="product-desc">Montura sobria con acabado pulido para un look profesional, resistente y f&aacute;cil de ajustar.</div>
+                <div class="product-meta">
+                    <span class="product-price">$2,500</span>
+                    <span class="product-tag">Ligero</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-badge">2 piezas</div>
+                <div class="product-image">
+                    <img src="lentes/Abiel/abiel.PNG" alt="Armazon Abiel clasico">
+                </div>
+                <div class="product-brand">ABIEL</div>
+                <div class="product-name">Abiel Urbano</div>
+                <div class="product-desc">Perfil moderno con inspiraci&oacute;n cl&aacute;sica, pensado para rostros medianos y uso prolongado.</div>
+                <div class="product-meta">
+                    <span class="product-price">$1,950</span>
+                    <span class="product-tag">C&oacute;modo</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="lentes/Abiel/abiel2.PNG" alt="Segundo modelo Abiel clasico">
+                </div>
+                <div class="product-brand">ABIEL</div>
+                <div class="product-name">Abiel Soft</div>
+                <div class="product-desc">Armaz&oacute;n de l&iacute;neas suaves con buen soporte nasal; excelente para recetas de uso cotidiano.</div>
+                <div class="product-meta">
+                    <span class="product-price">$1,950</span>
+                    <span class="product-tag">Diario</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-badge">Premium</div>
+                <div class="product-image">
+                    <img src="lentes/Ernesto Caprielo/ernesto caprielo.PNG" alt="Armazon Ernesto Caprielo clasico">
+                </div>
+                <div class="product-brand">ERNESTO CAPRIELO</div>
+                <div class="product-name">Elegance</div>
+                <div class="product-desc">Acabado refinado con presencia elegante; recomendado para quienes buscan una pieza distintiva.</div>
+                <div class="product-meta">
+                    <span class="product-price">$2,850</span>
+                    <span class="product-tag">Premium</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="lentes/Sasha/sasha.PNG" alt="Armazon Sasha clasico">
+                </div>
+                <div class="product-brand">SASHA</div>
+                <div class="product-name">Sasha Minimal</div>
+                <div class="product-desc">Dise&ntilde;o limpio y vers&aacute;til, con proporci&oacute;n ligera para un estilo discreto y actual.</div>
+                <div class="product-meta">
+                    <span class="product-price">$2,100</span>
+                    <span class="product-tag">Vers&aacute;til</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lens-modal" id="lensModal" aria-hidden="true">
+        <div class="lens-modal__panel" role="dialog" aria-modal="true" aria-labelledby="lensModalTitle">
+            <button class="lens-modal__close" type="button" aria-label="Cerrar informacion de graduaciones">&times;</button>
+            <div class="lens-modal__header">
+                <span class="lens-modal__eyebrow">Informaci&oacute;n de lentes</span>
+                <h3 id="lensModalTitle">Materiales y graduaciones disponibles</h3>
+                <p>Recuerda elegir el material correcto en tu compra. Cada opci&oacute;n tiene rangos de graduaci&oacute;n y resistencia diferentes.</p>
+                <div class="lens-modal__frame">
+                    <div class="lens-modal__image">
+                        <button class="lens-modal__zoom-trigger" type="button" aria-label="Ampliar imagen del armazon">
+                            <img id="lensModalImage" src="" alt="">
+                        </button>
+                    </div>
+                    <div>
+                        <span class="lens-modal__selected-label">Armaz&oacute;n seleccionado</span>
+                        <strong id="lensModalProduct">Modelo de armaz&oacute;n</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lens-modal__grid">
+                <article class="lens-option">
+                    <h4>CR-39 u org&aacute;nico 1.53</h4>
+                    <p>Material no apto para armazones de tres piezas o ranurados. Puede ser grueso para graduaciones a partir de +/-3.00 dioptr&iacute;as y no es resistente a ca&iacute;das o golpes.</p>
+                    <div class="lens-price-row">
+                        <span>CR-39 Visi&oacute;n Sencilla</span>
+                        <strong>$530</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-4.00 a +4.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-2.00</b>
+                    </div>
+                    <div class="lens-price-row">
+                        <span>CR-39 Graduaci&oacute;n de proceso</span>
+                        <strong>$1,060</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-6.00 a +6.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-6.00</b>
+                    </div>
+                </article>
+
+                <article class="lens-option">
+                    <h4>Policarbonato 1.60</h4>
+                    <p>Recomendado para armazones de tres piezas y con ranura o volados. Adelgaza la lente, es apto para graduaciones mayores a +/-4.00 D y resiste golpes o ca&iacute;das.</p>
+                    <div class="lens-price-row">
+                        <span>Policarbonato Visi&oacute;n Sencilla</span>
+                        <strong>$1,180</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-5.00 a +6.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-2.00</b>
+                    </div>
+                    <div class="lens-price-row">
+                        <span>Policarbonato Graduaci&oacute;n de proceso</span>
+                        <strong>$1,710</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-10.00 a +8.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-6.00</b>
+                    </div>
+                </article>
+
+                <article class="lens-option">
+                    <h4>Alto &iacute;ndice 1.67</h4>
+                    <p>Material que adelgaza la lente, apto para graduaciones altas de +/-8.00 D.</p>
+                    <div class="lens-price-row">
+                        <span>Alto &iacute;ndice 1.67 Filtro azul</span>
+                        <strong>$6,733</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-14.00 a +10.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-6.00</b>
+                    </div>
+                </article>
+
+                <article class="lens-option">
+                    <h4>Alto &iacute;ndice 1.74</h4>
+                    <p>Material para hacer la lente ultradelgada. Adelgaza la lente y es apto para graduaciones altas de +/-8.00 D.</p>
+                    <div class="lens-price-row">
+                        <span>Alto &iacute;ndice 1.74 Filtro azul</span>
+                        <strong>$14,544</strong>
+                    </div>
+                    <div class="lens-range">
+                        <span>Miop&iacute;a(-) e Hipermetrop&iacute;a(+)</span>
+                        <b>-20.00 a +16.00</b>
+                        <span>Astigmatismo(-)</span>
+                        <b>-6.00</b>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <div class="image-zoom" id="imageZoom" aria-hidden="true">
+        <button class="image-zoom__close" type="button" aria-label="Cerrar imagen ampliada">&times;</button>
+        <img id="imageZoomImg" src="" alt="">
+    </div>
+
+    <!-- Banner oscuro (Meta AI Glasses) -->
+    <section class="promo-banner dark">
+        <h2>El mejor regalo para tus ojos</h2>
+        <p><a href="https://maps.app.goo.gl/WfhJ4AgZLMVnsW4m7"  style="background-color: ; color: rgb(150, 148, 148); padding: 10px; text-decoration: none; border: 1px;">Municipio Libre 314-Local 8, Emperadores, Benito Juárez, 03320 Ciudad de México, CDMX</a></p>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="font-weight: 900; font-size: 1.4rem;">OPTICA OCCHIO</h3>
+                <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">No dejes para mañana lo que no puedes ver hoy.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Lentes de Contacto</h3>
+                <ul>
+                    <li><a href="#home">Astigmatismo</a></li>
+                    <li><a href="#premium-brands">Cosmetico, Miopía</a></li>
+                    <li><a href="#lenses">Miopía, Hipermetropía</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Lente Oftálmico</h3>
+                <ul>
+                    <li><a href="#">Mujer</a></li>
+                    <li><a href="#">Hombre</a></li>
+                    <li><a href="#">Unisex</a></li>
+              
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Únete a nosotros</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1rem;">Te enviaremos nuevos modelos y ofertas exclusivas.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 occhio. 
+        </div>
+    </footer>
+
+    <!-- Botón hamburguesa flotante — aparece al hacer scroll -->
+    <button class="scroll-hamburger" id="scrollHamburger" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('lensModal');
+            const closeButton = modal ? modal.querySelector('.lens-modal__close') : null;
+            const modalImage = document.getElementById('lensModalImage');
+            const modalProduct = document.getElementById('lensModalProduct');
+            const zoomTrigger = modal ? modal.querySelector('.lens-modal__zoom-trigger') : null;
+            const imageZoom = document.getElementById('imageZoom');
+            const imageZoomImg = document.getElementById('imageZoomImg');
+            const imageZoomClose = imageZoom ? imageZoom.querySelector('.image-zoom__close') : null;
+            const productCards = document.querySelectorAll('#clasicos .product-card');
+
+            if (!modal || !closeButton || !productCards.length) return;
+
+            function openModal(card) {
+                const selectedImage = card ? card.querySelector('.product-image img') : null;
+                const selectedBrand = card ? card.querySelector('.product-brand') : null;
+                const selectedName = card ? card.querySelector('.product-name') : null;
+
+                if (modalImage && selectedImage) {
+                    modalImage.src = selectedImage.getAttribute('src');
+                    modalImage.alt = selectedImage.getAttribute('alt') || 'Armazon seleccionado';
+                }
+
+                if (modalProduct && selectedName) {
+                    const brand = selectedBrand ? selectedBrand.textContent.trim() : '';
+                    modalProduct.textContent = brand ? `${brand} - ${selectedName.textContent.trim()}` : selectedName.textContent.trim();
+                }
+
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                closeButton.focus();
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                closeImageZoom();
+            }
+
+            function openImageZoom() {
+                if (!imageZoom || !imageZoomImg || !modalImage || !modalImage.src) return;
+                imageZoomImg.src = modalImage.src;
+                imageZoomImg.alt = modalImage.alt || 'Armazon ampliado';
+                imageZoom.classList.add('is-open');
+                imageZoom.setAttribute('aria-hidden', 'false');
+                if (imageZoomClose) imageZoomClose.focus();
+            }
+
+            function closeImageZoom() {
+                if (!imageZoom) return;
+                imageZoom.classList.remove('is-open');
+                imageZoom.setAttribute('aria-hidden', 'true');
+            }
+
+            productCards.forEach((card) => {
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', 'Ver informacion de materiales y graduaciones');
+
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openModal(card);
+                    }
+                });
+            });
+
+            document.addEventListener('click', (event) => {
+                const card = event.target.closest('#clasicos .product-card');
+                if (card) openModal(card);
+            });
+
+            closeButton.addEventListener('click', closeModal);
+
+            if (zoomTrigger) {
+                zoomTrigger.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    openImageZoom();
+                });
+            }
+
+            if (imageZoomClose) {
+                imageZoomClose.addEventListener('click', closeImageZoom);
+            }
+
+            if (imageZoom) {
+                imageZoom.addEventListener('click', (event) => {
+                    if (event.target === imageZoom) closeImageZoom();
+                });
+            }
+
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && imageZoom && imageZoom.classList.contains('is-open')) {
+                    closeImageZoom();
+                    closeButton.focus();
+                    return;
+                }
+
+                if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const scrollBtn  = document.getElementById('scrollHamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navbar     = document.querySelector('.navbar');
+
+            /* Mostrar botón cuando el navbar ya no es visible */
+            function onScroll() {
+                const navBottom = navbar ? navbar.offsetTop + navbar.offsetHeight : 80;
+                scrollBtn.classList.toggle('visible', window.scrollY > navBottom);
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            /* Abrir / cerrar menú */
+            function openMenu() {
+                mobileMenu.classList.add('active');
+                scrollBtn.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                scrollBtn.classList.remove('open');
+                document.body.style.overflow = '';
+                document.querySelectorAll('.mobile-acc-item.open')
+                    .forEach(el => el.classList.remove('open'));
+            }
+
+            scrollBtn.addEventListener('click', () => {
+                mobileMenu.classList.contains('active') ? closeMenu() : openMenu();
+            });
+
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) closeMenu();
+            });
+
+            document.querySelectorAll(
+                '.mobile-acc-panel .dropdown-item, .mobile-acc-panel .dropdown-featured'
+            ).forEach(link => link.addEventListener('click', closeMenu));
+        })();
+    </script>
+
+</body>
+</html>
