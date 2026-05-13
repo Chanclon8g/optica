@@ -1,0 +1,5 @@
+{
+  "name": "Inventario OCCHIO",
+  "description": "Una aplicación profesional de gestión de inventarios con control de Marca, Modelo, Cantidad y Precio, incluyendo sistema de autenticación.",
+  "requestFramePermissions": []
+}
